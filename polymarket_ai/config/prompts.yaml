@@ -1,0 +1,82 @@
+prediction_prompt: |
+  请分析以下预测事件，并给出YES和NO的概率估计。
+
+  事件标题: {title}
+  {description_block}{context_block}
+
+  请提供以下信息:
+  1. 对该事件的简要分析
+  2. YES 的概率 (0-100%)
+  3. NO 的概率 (0-100%)
+  4. 主要考虑因素
+
+  请以以下JSON格式回复:
+  {
+      "analysis": "简要分析",
+      "yes_probability": <0-100的数字>,
+      "no_probability": <0-100的数字>,
+      "key_factors": ["因素1", "因素2", ...]
+  }
+
+risk_assessment_prompt: |
+  请评估以下预测事件的投资风险:
+
+  事件: {title}
+  {prices_block}
+
+  请提供:
+  1. 风险评估等级 (低/中/高)
+  2. 主要风险因素
+  3. 建议的投资策略
+
+  请以JSON格式回复:
+  {
+      "risk_level": "低|中|高",
+      "risk_factors": ["风险1", "风险2", ...],
+      "strategy": "建议策略"
+  }
+
+comparative_analysis_prompt: |
+  请基于类似历史事件进行比较分析:
+
+  当前事件: {title}
+  {similar_events_block}
+
+  请提供:
+  1. 与历史事件的相似点和不同点
+  2. 基于历史模式的概率估计
+  3. 这次可能不同的因素
+
+  请以JSON格式回复:
+  {
+      "similarities": ["相似点1", "相似点2", ...],
+      "differences": ["不同点1", "不同点2", ...],
+      "historical_probability": <0-100>,
+      "divergence_factors": ["可能不同的因素1", ...]
+  }
+
+code_review_prompt: |
+  这套系统距离生产环境部署，还需要做哪些改进？
+  请从以下方面分析：
+  1. 错误处理和异常恢复
+  2. 日志记录的完整性
+  3. 配置管理的安全性
+  4. API限流和速率控制
+  5. 数据持久化
+  6. 代码可维护性
+  7. 性能优化
+  8. 安全性问题
+  9. 测试覆盖率
+  10. 文档完整性
+
+  请基于以下代码内容进行分析：
+  {code_excerpt}
+
+  请以JSON格式回复:
+  {
+      "summary": "总体评价",
+      "improvements": [
+          {"area": "改进方向", "issue": "问题描述", "fix": "建议修复"}
+      ],
+      "priority": {"p0": ["..."], "p1": ["..."], "p2": ["..."]}
+  }
