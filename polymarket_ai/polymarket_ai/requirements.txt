@@ -1,0 +1,35 @@
+# Core dependencies
+python-dotenv==1.0.0
+requests==2.31.0
+pydantic==2.5.0
+
+# Polymarket API
+py-clob-client==0.34.5
+
+# AI APIs
+openai>=1.40.0  # For DeepSeek, OpenAI, and Grok
+google-genai==0.3.0  # For Gemini
+
+# Utilities
+PyYAML==6.0.1
+python-dateutil==2.8.2
+
+# Data processing
+pandas==2.1.0
+numpy==1.24.3
+
+# Database/Storage
+# sqlite3 is part of the Python standard library; no pip install needed.
+
+# Testing
+pytest==7.4.3
+pytest-asyncio==0.21.1
+pytest-cov==4.1.0
+
+# Monitoring/Logging
+python-json-logger==2.0.7
+
+# Development
+black==23.11.0
+flake8==6.1.0
+mypy==1.7.0
